@@ -1,0 +1,14 @@
+# Ignore everything by default (allowlist approach)
+/*
+
+# Keep this file
+!.gitignore
+
+# Allow only the files you want to commit
+!README.md
+!requirements.txt
+!Dashboard.html
+!polsek_surabaya.csv
+!titik_rawan.csv
+!TSP Patroli.ipynb
+

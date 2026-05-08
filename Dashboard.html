@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>MDMTSP Surabaya Police Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --sidebar-bg: #ffffff;
+            /* Gradasi Biru Estetik untuk Header */
+            --header-gradient: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            --text-main: #1e293b;
+            --border: #e2e8f0;
+            --accent: #dbeafe;
+        }
+
+        body { font-family: 'Inter', sans-serif; margin: 0; display: flex; flex-direction: column; height: 100vh; background: #f8fafc; overflow: hidden; }
+
+        /* HEADER DENGAN WARNA ESTETIK */
+        .main-header {
+            height: 80px;
+            background: var(--header-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .main-header h2 { margin: 0; font-size: 20px; color: #ffffff; font-weight: 800; letter-spacing: 1.5px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .main-header small { font-size: 12px; color: #bfdbfe; font-weight: 500; margin-top: 4px; }
+
+        .layout-container { display: flex; flex: 1; overflow: hidden; }
+
+        /* SIDEBAR */
+        .sidebar { 
+            width: 240px; 
+            background: var(--sidebar-bg); 
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-menu { flex: 1; overflow-y: auto; padding: 10px 0; }
+        
+        .nav-item {
+            width: 100%; border: none; background: transparent; color: #64748b;
+            padding: 12px 20px; text-align: left; cursor: pointer; display: flex;
+            align-items: center; transition: 0.2s; font-size: 13px; font-weight: 500;
+        }
+        
+        .nav-item i { margin-right: 10px; font-size: 14px; width: 18px; text-align: center; }
+        .nav-item:hover { background: #f1f5f9; color: var(--primary); }
+        .nav-item.active { background: var(--accent); color: var(--primary); font-weight: 600; border-right: 3px solid var(--primary); }
+
+        /* AREA PETA */
+        .content-area { flex: 1; position: relative; display: flex; flex-direction: column; }
+
+        /* STATS CARD AGAK KOTAK & POSISI DI SEBELAH ZOOM */
+        .floating-stats {
+            position: absolute;
+            top: 15px;
+            left: 60px; /* Diberi jarak agar tombol zoom (biasanya 40px) tidak tertutup */
+            display: flex;
+            gap: 12px;
+            z-index: 99;
+            pointer-events: none;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 8px 16px;
+            border-radius: 8px; /* Lebih kotak, tidak oval */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--border);
+            pointer-events: auto;
+        }
+
+        .stat-card i { color: var(--primary); font-size: 14px; background: var(--accent); padding: 6px; border-radius: 6px; }
+        .stat-label { font-size: 8px; color: #94a3b8; text-transform: uppercase; font-weight: 700; display: block; }
+        .stat-value { font-size: 13px; font-weight: 700; color: var(--text-main); }
+
+        iframe { flex: 1; border: none; width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <h2>MDMTSP SURABAYA POLICE PATROL</h2>
+        <small>Route Optimization Dashboard</small>
+    </header>
+
+    <div class="layout-container">
+        <nav class="sidebar">
+            <div class="nav-menu">
+                <button class="nav-item" onclick="updateDashboard('Peta_GA.html', this)">
+                    <i class="fas fa-project-diagram"></i> Genetic Algorithm
+                </button>
+                <button class="nav-item" onclick="updateDashboard('Peta_GA_FMD.html', this)">
+                    <i class="fas fa-project-diagram"></i> GA + Forced Mutation on Duplicates
+                </button>
+                <button class="nav-item" onclick="updateDashboard('Peta_GA_Kruskal.html', this)">
+                    <i class="fas fa-project-diagram"></i> GA + Kruskal
+                </button>
+                <button class="nav-item" onclick="updateDashboard('Peta_GA_OX.html', this)">
+                    <i class="fas fa-project-diagram"></i> GA + Crossover
+                </button>
+                <button class="nav-item" onclick="updateDashboard('Peta_GA_LocalOpt.html', this)">
+                    <i class="fas fa-project-diagram"></i> GA + Local Optimization
+                </button>
+                <button class="nav-item" onclick="updateDashboard('Peta_NN.html', this)">
+                    <i class="fas fa-project-diagram"></i> Neirest Neighbor
+                </button>
+                <button class="nav-item" onclick="updateDashboard('Peta_ACO.html', this)">
+                    <i class="fas fa-project-diagram"></i> Ant Colony Optimization
+                </button>
+                <button class="nav-item" onclick="updateDashboard('Peta_PSO.html', this)">
+                    <i class="fas fa-project-diagram"></i> Particle Swarm Optimization
+                </button>
+                <button class="nav-item" onclick="updateDashboard('Peta_SA.html', this)">
+                    <i class="fas fa-project-diagram"></i> Simulated Annealing
+                </button>
+            </div>
+        </nav>
+
+        <main class="content-area">
+            <div class="floating-stats">
+                <div class="stat-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <div>
+                        <span class="stat-label">Total Jarak Tempuh</span>
+                        <span class="stat-value" id="dist-val">1.240,52 km</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-history"></i>
+                    <div>
+                        <span class="stat-label">Runtime Eksekusi</span>
+                        <span class="stat-value" id="time-val">45.21 detik</span>
+                    </div>
+                </div>
+            </div>
+
+            <iframe id="map-frame" src="Peta_GA.html"></iframe>
+        </main>
+    </div>
+
+    <script>
+        let algorithmData = {};
+
+        // Ambil data dari summary.json saat halaman pertama kali dibuka
+        fetch('summary.json')
+            .then(response => response.json())
+            .then(data => {
+                algorithmData = data;
+                // Set data default untuk algoritma pertama (misal GA Standar)
+                updateDashboard('Peta_GA.html', this);
+            })
+            .catch(error => console.error('Gagal memuat data ringkasan:', error));
+
+        function updateDashboard(file, btn) {
+            // Ganti src peta
+            document.getElementById('map-frame').src = file;
+
+            // Ambil data jarak dan waktu dari objek algorithmData
+            if (algorithmData[file]) {
+                document.getElementById('dist-val').innerText = algorithmData[file].jarak + " km";
+                document.getElementById('time-val').innerText = algorithmData[file].waktu + " detik";
+            }
+
+            // Atur class active pada tombol
+            if (btn) {
+                document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+                btn.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

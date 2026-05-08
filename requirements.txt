@@ -1,0 +1,13 @@
+folium>=0.16
+matplotlib>=3.8
+networkx>=3.2
+numpy>=1.26
+osmnx>=1.9
+pandas>=2.0
+
+# Notebook runner
+ipykernel>=6.0
+jupyterlab>=4.0
+
+# Non-Python requirement (untuk menjalankan Dashboard.html):
+# VS Code extension: ritwickdey.LiveServer

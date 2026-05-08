@@ -1,0 +1,32 @@
+polsek_id,nama_polsek,kecamatan,wilayah,latitude,longitude,kapasitas_mobil
+1,Polsek Dukuh Pakis,Dukuh Pakis,Surabaya Selatan,-7.2814755,112.7111073,1
+2,Polsek Gayungan,Gayungan,Surabaya Selatan,-7.3380194,112.7167604,1
+3,Polsek Jambangan,Jambangan,Surabaya Selatan,-7.3132312,112.7182958,1
+4,Polsek Karang Pilang,Karang Pilang,Surabaya Selatan,-7.3333988,112.6993843,1
+5,Polsek Sawahan,Sawahan,Surabaya Selatan,-7.2555069,112.7160678,1
+6,Polsek Wiyung,Wiyung,Surabaya Selatan,-7.3141473,112.6962508,1
+7,Polsek Wonocolo,Wonocolo,Surabaya Selatan,-7.3159705,112.752924,1
+8,Polsek Wonokromo,Wonokromo,Surabaya Selatan,-7.2987346,112.7371852,1
+9,Polsek Gubeng,Gubeng,Surabaya Timur,-7.2975623,112.7612216,1
+10,Polsek Gunung Anyar,Gunung Anyar,Surabaya Timur,-7.340910611,112.7834062,1
+11,Polsek Mulyorejo,Mulyorejo,Surabaya Timur,-7.2589206,112.7924699,1
+12,Polsek Rungkut,Rungkut,Surabaya Timur,-7.3274101,112.7796015,1
+13,Polsek Sukolilo,Sukolilo,Surabaya Timur,-7.2854368,112.7815689,1
+14,Polsek Tambaksari,Tambaksari,Surabaya Timur,-7.2574505,112.7553803,1
+15,Polsek Tenggilis Mejoyo,Tenggilis Mejoyo,Surabaya Timur,-7.330338499,112.756437,1
+16,Polsek Asemrowo,Asem Rowo,Surabaya Barat,-7.252127928,112.7154671,1
+17,Polsek Benowo,Benowo,Surabaya Barat,-7.2471761,112.638815,1
+18,Polsek Lakarsantri,Lakarsantri,Surabaya Barat,-7.2762754,112.6378474,1
+19,Polsek Pakal,Pakal,Surabaya Barat,-7.2322243,112.6124025,1
+20,Polsek Lakarsantri,Sambikerep,Surabaya Barat,-7.2762754,112.6378474,1
+21,Polsek Sukomanunggal,Sukomanunggal,Surabaya Barat,-7.268918,112.6992024,1
+22,Polsek Tandes,Tandes,Surabaya Barat,-7.2765305,112.6840284,1
+23,Polsek Bubutan,Bubutan,Surabaya Pusat,-7.2513213,112.7350344,1
+24,Polsek Genteng,Genteng,Surabaya Pusat,-7.2559387,112.7482793,1
+25,Polsek Simokerto,Simokerto,Surabaya Pusat,-7.2385056,112.7465325,1
+26,Polsek Tegalsari,Tegalsari,Surabaya Pusat,-7.2656316,112.7409576,1
+27,Polsek Kenjeran,Bulak,Surabaya Utara,-7.2217831,112.7781545,1
+28,Polsek Kenjeran,Kenjeran,Surabaya Utara,-7.2217831,112.7781545,1
+29,Polsek Krembangan,Krembangan,Surabaya Utara,-7.2302688,112.7102416,1
+30,Polsek Pabean Cantian,Pabean Cantian,Surabaya Utara,-7.2428483,112.7433008,1
+31,Polsek Semampir,Semampir,Surabaya Utara,-7.2259518,112.7458334,1
